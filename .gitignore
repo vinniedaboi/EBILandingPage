@@ -1,0 +1,6 @@
+# Ignore everything by default so design source files never get published…
+/*
+
+# …except the published site and this ignore file
+!index.html
+!.gitignore

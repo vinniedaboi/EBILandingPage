@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elite By Infinity — Learn to Win. Earn Together.</title>
+<meta name="description" content="Elite By Infinity (EBI): a trading community built on 道法术器 (DFSQ) — The Way, The Law, The Technique, The Tool. Free live masterclass." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#00025c; --navy-2:#000a3d; --navy-deep:#00011f;
+    --blue:#02b5ff; --orange:#ff751f;
+    --ink:#0a0d2c; --white:#fff; --mist:#eef3fb; --slate:#5b6385;
+    --line:rgba(2,181,255,.2); --radius:18px; --maxw:1160px;
+    --wa:#25d366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .cn{font-family:'Ma Shan Zheng','STKaiti','KaiTi','Songti SC',cursive;letter-spacing:.04em}
+  html.zh body{font-family:'Noto Sans SC','Inter','Segoe UI',sans-serif}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .lang-toggle{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.28);border-radius:999px;overflow:hidden}
+  .lang-opt{background:transparent;color:rgba(255,255,255,.72);border:none;font-family:inherit;font-size:.8rem;font-weight:700;padding:7px 13px;cursor:pointer;transition:background .2s,color .2s;line-height:1}
+  .lang-opt.active{background:linear-gradient(135deg,var(--blue),#3fcaff);color:#00133a}
+  /* Chinese-mode adjustments */
+  html.zh .hero h1{font-size:clamp(4.5rem,12vw,9rem)}
+  html.zh .hero .sub .cn{display:none}
+  .accent{color:var(--blue)} .accent-o{color:var(--orange)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;line-height:1;padding:16px 30px;border-radius:999px;cursor:pointer;border:none;transition:transform .18s,box-shadow .18s;white-space:nowrap}
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:linear-gradient(135deg,var(--orange),#ff9a4d);color:#fff;box-shadow:0 14px 30px rgba(255,117,31,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(255,117,31,.52)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-blue{background:linear-gradient(135deg,var(--blue),#3fcaff);color:#00133a;box-shadow:0 14px 30px rgba(2,181,255,.42)}
+  .btn-blue:hover{transform:translateY(-2px)}
+  .btn-tg{background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;box-shadow:0 14px 30px rgba(34,158,217,.42)}
+  .btn-tg:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(34,158,217,.55)}
+  .btn-tg svg{width:20px;height:20px;fill:#fff}
+  .btn-lg{padding:19px 40px;font-size:1.08rem}
+
+  /* Mark */
+  .mark{display:block}
+  .mark .sq-b{fill:var(--blue)} .mark .sq-o{fill:var(--orange)} .mark .e{fill:var(--navy)}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(0,2,92,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(2,181,255,.18)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.5px}
+  .logo .tile{width:42px;height:42px;border-radius:11px;background:var(--navy-deep);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .logo small{display:block;font-size:.58rem;letter-spacing:3px;color:var(--orange);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{color:rgba(255,255,255,.82);font-weight:500;font-size:.94rem}
+  .nav-links a:hover{color:var(--blue)}
+
+  /* Hero */
+  .hero{position:relative;color:#fff;overflow:hidden;text-align:center;
+    background:radial-gradient(1100px 600px at 50% -5%,rgba(2,181,255,.22),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(255,117,31,.14),transparent 55%),linear-gradient(160deg,var(--navy),var(--navy-deep))}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(2,181,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(2,181,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 35%,#000,transparent 72%)}
+  .hero-inner{position:relative;z-index:2;padding:64px 0 88px;display:flex;flex-direction:column;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:700;background:rgba(2,181,255,.1);border:1px solid rgba(2,181,255,.3);padding:8px 16px;border-radius:999px;margin-bottom:26px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,117,31,.25);animation:blink 1.6s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* Hero brush strokes (道法术器) */
+  .hero-inner{min-height:80vh;justify-content:center}
+  .brush{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.5vw,22px);z-index:1;pointer-events:none}
+  .brush .bc{font-size:clamp(3.6rem,18vw,12.5rem);font-weight:700;line-height:1;opacity:0;clip-path:inset(0 0 100% 0);filter:blur(12px);transform:translateY(14px);text-shadow:0 0 36px rgba(2,181,255,.4)}
+  .brush .b1{color:#7fe0ff}
+  .brush .b2{color:#02b5ff}
+  .brush .b3{color:#ffb27a}
+  .brush .b4{color:#ff751f}
+  .hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;opacity:0}
+  /* play once hero is in view */
+  .hero.play .brush{animation:brushSettle 1.1s ease 1.35s forwards}
+  .hero.play .brush .b1{animation:paint .7s cubic-bezier(.2,.8,.25,1) 0s forwards}
+  .hero.play .brush .b2{animation:paint .7s cubic-bezier(.2,.8,.25,1) .2s forwards}
+  .hero.play .brush .b3{animation:paint .7s cubic-bezier(.2,.8,.25,1) .4s forwards}
+  .hero.play .brush .b4{animation:paint .7s cubic-bezier(.2,.8,.25,1) .6s forwards}
+  .hero.play .hero-copy{animation:heroCopyIn 1s ease 1.35s forwards}
+  @keyframes paint{0%{opacity:0;clip-path:inset(0 0 100% 0);filter:blur(14px);transform:translateY(14px)}55%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);filter:blur(0);transform:none}}
+  @keyframes brushSettle{to{opacity:.13;transform:scale(1.14)}}
+  @keyframes heroCopyIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    .brush{opacity:.13}
+    .brush .bc{opacity:1;clip-path:none;filter:none;transform:none}
+    .hero-copy{opacity:1}
+  }
+  .hero h1{font-size:clamp(3rem,8vw,6rem);line-height:1.02;font-weight:800;letter-spacing:-2px;margin:14px 0 16px}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--blue),#7fe0ff 60%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{font-size:1.18rem;color:rgba(255,255,255,.82);max-width:560px;margin-bottom:34px}
+  .hero .sub .cn{color:var(--blue);font-weight:700;letter-spacing:.06em}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+
+  /* Counters */
+  .counters{background:var(--navy-deep);border-top:1px solid rgba(2,181,255,.12);border-bottom:1px solid rgba(2,181,255,.12)}
+  .counters .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:34px 24px;text-align:center}
+  .counters .c b{display:block;font-size:2.3rem;font-weight:800;color:#fff;line-height:1;background:linear-gradient(120deg,var(--blue),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .counters .c span{font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+  /* Sections */
+  section{padding:92px 0}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 52px}
+  .kicker{display:inline-block;font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px}
+  h2.title{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
+  .section-head p{color:var(--slate);font-size:1.06rem;margin-top:12px}
+
+  /* ===== DFSQ Pyramid (cinematic glass + magnetic hover) ===== */
+  .method{position:relative;color:#fff;overflow:hidden;background:radial-gradient(1000px 560px at 50% -10%,rgba(2,181,255,.18),transparent 60%),radial-gradient(760px 520px at 100% 115%,rgba(255,117,31,.10),transparent 55%),linear-gradient(160deg,#060c42,#00011c)}
+  .method .section-head{position:relative}
+  .method .section-head h2{color:#fff}
+  .method .kicker{color:var(--blue);display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:16px}
+  .method .kicker::before,.method .kicker::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--blue))}
+  .method .kicker::after{background:linear-gradient(90deg,var(--blue),transparent)}
+  .method .section-head .title{background:linear-gradient(100deg,#7fe0ff,#ffffff 46%,#ff9a4d);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;text-shadow:0 0 60px rgba(2,181,255,.25)}
+  .pyr-sub{text-align:center;color:rgba(255,255,255,.62);font-size:1.04rem;letter-spacing:.3px;margin-top:14px}
+  .pyr-divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;max-width:280px}
+  .pyr-divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(2,181,255,.5))}
+  .pyr-divider span:last-child{background:linear-gradient(90deg,rgba(255,117,31,.5),transparent)}
+  .pyr-divider i{width:9px;height:9px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--blue),var(--orange));box-shadow:0 0 14px rgba(2,181,255,.6)}
+  /* ambient particles */
+  .pyr-particles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .pyr-particles i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:rgba(160,210,255,.6);filter:blur(.4px);opacity:0;animation:floatP linear infinite}
+  @keyframes floatP{0%{transform:translateY(0);opacity:0}12%{opacity:.55}88%{opacity:.4}100%{transform:translateY(-460px);opacity:0}}
+  /* stage */
+  .pyr-stage{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:center;max-width:1000px;margin:26px auto 0}
+  .pyr-zone{position:relative;height:486px;perspective:1500px}
+  .pyr-glow{position:absolute;left:50%;top:54%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(2,181,255,.32),transparent 65%);opacity:0;filter:blur(20px);z-index:0}
+  .pyr{position:absolute;left:50%;bottom:20px;width:560px;height:440px;transform:translateX(-50%);transform-style:preserve-3d;z-index:1}
+  .pyr-layer{position:absolute;left:50%;height:100px;opacity:0;transform:translateX(-50%) translateY(48px);will-change:transform,opacity}
+  .pyr-face{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:13px;border-radius:7px;overflow:hidden;
+    backdrop-filter:blur(4px);box-shadow:0 20px 44px rgba(0,4,40,.5),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+  .pyr-face::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 42%);pointer-events:none}
+  .pyr-face .han{font-family:'STKaiti','KaiTi','Songti SC','Noto Serif SC',serif;font-weight:700;line-height:.9}
+  .pyr-face .ttl{font-size:.58rem;letter-spacing:2.5px;font-weight:800;margin-top:4px;opacity:.85}
+  .pyr-face .word{font-size:.8rem;font-weight:500;opacity:.72;margin-top:1px}
+  /* layers: position, width, taper(clip), color */
+  .pl1{top:0;width:22.7%;clip-path:polygon(50% 0,50% 0,100% 100%,0 100%);background:linear-gradient(180deg,#ffffff,#eaf0fa);color:#0d1b3e}
+  .pl1 .han{font-size:30px;color:#ff751f}
+  .pl2{top:113px;width:48.4%;clip-path:polygon(23.4% 0,76.6% 0,100% 100%,0 100%);background:linear-gradient(180deg,#e8eefb,#cdd9ee);color:#152648}
+  .pl2 .han{font-size:40px;color:#0a8fd6}
+  .pl3{top:226px;width:74.1%;clip-path:polygon(15.3% 0,84.7% 0,100% 100%,0 100%);background:linear-gradient(180deg,#aebfd9,#8fa4c6);color:#0d1b3e}
+  .pl3 .han{font-size:44px;color:#0a1b4e}
+  .pl4{top:339px;width:100%;clip-path:polygon(11.4% 0,88.6% 0,100% 100%,0 100%);background:linear-gradient(165deg,#0e2486,#00043f);color:#fff;box-shadow:0 24px 60px rgba(2,60,160,.5),inset 0 1px 0 rgba(120,180,255,.5)}
+  .pl4 .han{font-size:48px;color:#fff}
+  .pl4 .ttl,.pl4 .word{color:#cfe3ff}
+  /* EBI core + spine (Scene 7) */
+  .pyr-core{position:absolute;left:50%;top:198px;transform:translate(-50%,-50%) scale(.6);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;z-index:5;opacity:0;
+    background:radial-gradient(circle,rgba(2,181,255,.9),rgba(0,20,90,.85));border:1px solid rgba(160,210,255,.7);box-shadow:0 0 30px rgba(2,181,255,.7),inset 0 1px 0 rgba(255,255,255,.5);font-weight:800;font-size:1.1rem;letter-spacing:.5px;color:#fff}
+  .pyr-spine{position:absolute;left:50%;top:50px;width:2px;height:340px;transform:translateX(-50%) scaleY(0);transform-origin:center;background:linear-gradient(180deg,rgba(127,224,255,.1),rgba(2,181,255,.8),rgba(255,117,31,.7));z-index:4;opacity:0}
+  /* side captions */
+  .pyr-caps{position:relative;height:236px;overflow-y:auto;border:1px solid rgba(2,181,255,.22);border-radius:20px;background:rgba(255,255,255,.04);padding:0 26px;opacity:0;scroll-snap-type:y mandatory;perspective:1000px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .pyr-caps::-webkit-scrollbar{display:none}
+  .pyr-caps::before,.pyr-caps::after{content:"";display:block;height:48px}
+  .pyr-cap{min-height:140px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:center;transform-origin:center;backface-visibility:hidden;will-change:transform,opacity}
+  .pyr-cap .tag{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;color:#fff;margin-bottom:12px}
+  .pyr-cap .tag .d{width:11px;height:11px;border-radius:3px}
+  .pyr-cap .tag .h{font-family:'STKaiti','KaiTi','Songti SC','Noto Serif SC',serif;font-size:1.5rem;line-height:1;font-weight:700}
+  .pyr-cap .keys{font-size:.82rem;letter-spacing:1px;color:var(--blue);font-weight:600;margin-bottom:10px}
+  .pyr-cap p{color:rgba(255,255,255,.78);font-size:1.02rem;line-height:1.6;max-width:340px}
+  .pyr-cap.final .keys{color:var(--orange)}
+  /* timeline */
+  .method.play .pl4{animation:pyrRise .8s cubic-bezier(.2,.7,.2,1) 1.0s forwards}
+  .method.play .pl3{animation:pyrRise .8s cubic-bezier(.2,.7,.2,1) 1.7s forwards}
+  .method.play .pl2{animation:pyrRise .8s cubic-bezier(.2,.7,.2,1) 2.4s forwards}
+  .method.play .pl1{animation:pyrRise .8s cubic-bezier(.2,.7,.2,1) 3.1s forwards}
+  .method.play .pyr-glow{animation:dcFade 1.4s ease 3.8s forwards}
+  .method.play .pyr-caps{animation:dcFade .9s ease 1.2s forwards}
+  @keyframes pyrRise{from{opacity:0;transform:translateX(-50%) translateY(48px);filter:blur(7px)}to{opacity:1;transform:translateX(-50%) translateY(0);filter:blur(0)}}
+  @keyframes spineGrow{to{opacity:1;transform:translateX(-50%) scaleY(1)}}
+  @keyframes coreIn{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes capCycle{0%{opacity:0;transform:translateY(10px)}22%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+  @media(prefers-reduced-motion:reduce){
+    .pyr-layer{opacity:1!important;transform:translateX(-50%)!important;animation:none!important}
+    .pyr-particles{display:none}
+    .pyr-core,.pyr-spine,.pyr-glow{opacity:1!important;animation:none!important}
+    .pyr-core{transform:translate(-50%,-50%)!important}
+    .pyr-spine{transform:translateX(-50%) scaleY(1)!important}
+    .pyr-caps{opacity:1!important}
+  }
+
+  /* Journey */
+  .journey-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:920px;margin:0 auto}
+  .jrail{position:absolute;top:34px;left:11%;right:11%;height:4px;background:#dfe7f4;border-radius:4px;overflow:hidden}
+  .jrail::after{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width 1.6s ease}
+  .journey-track.in .jrail::after{width:100%}
+  .jstep{text-align:center;position:relative;z-index:2;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+  .journey-track.in .jstep{opacity:1;transform:none}
+  .journey-track.in .jstep:nth-child(2){transition-delay:.25s}
+  .journey-track.in .jstep:nth-child(3){transition-delay:.55s}
+  .journey-track.in .jstep:nth-child(4){transition-delay:.85s}
+  .journey-track.in .jstep:nth-child(5){transition-delay:1.15s}
+  .jdot{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:#fff;border:3px solid var(--blue);box-shadow:0 10px 26px rgba(0,2,92,.1)}
+  .jdot svg{width:30px;height:30px;stroke:var(--navy);fill:none;stroke-width:2}
+  .jstep:last-child .jdot{border-color:var(--orange)}
+  .jstep h4{color:var(--navy);font-size:1.08rem;margin-bottom:2px}
+  .jstep p{color:var(--slate);font-size:.88rem}
+
+  /* ===== Discipline compounds — cinematic module ===== */
+  .growth{background:linear-gradient(180deg,#eef2f8,#e6ecf6)}
+  .dc-stage{max-width:920px;margin:0 auto;position:relative}
+  .dc-card{position:relative;background:#fff;border:1px solid #e6ecf5;border-radius:24px;box-shadow:0 34px 90px rgba(13,30,70,.11);padding:30px 34px;min-height:560px;overflow:hidden}
+  /* Title (Scene 1 → persists) */
+  .dc-title{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%) scale(1.16);transform-origin:top center;padding:0 24px;z-index:5}
+  .dc-kicker{font-size:.74rem;letter-spacing:3px;text-transform:uppercase;color:#8b93ad;font-weight:700;opacity:0}
+  .dc-head{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-1px;color:#0d1b3e;margin-top:8px;opacity:0}
+  .dc-head .g{background:linear-gradient(100deg,#02b5ff,#13c4bf 55%,#ff751f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* Chart (Scenes 2–7) */
+  .dc-chartwrap{position:absolute;left:34px;right:34px;top:100px;bottom:92px;opacity:0;transform:translateY(22px);z-index:2}
+  .dc-chart{width:100%;height:100%;display:block;overflow:visible}
+  .dc-grid line{stroke:#eef1f7;stroke-width:1}
+  .dc-axis{fill:#9aa3bd;font-size:16px;font-weight:500}
+  .dc-line{fill:none;stroke:url(#dcg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1700;stroke-dashoffset:1700;filter:drop-shadow(0 6px 16px rgba(2,140,200,.16))}
+  .dc-area{fill:url(#dca);opacity:0}
+  .dc-end{opacity:0}
+  .dc-end .halo{fill:#ff751f;opacity:.22;transform-box:fill-box;transform-origin:center}
+  .dc-mile{opacity:0}
+  .dc-mile .mdot{fill:#fff;stroke-width:3}
+  .dc-mile .mlab{font-weight:700;font-size:17px;fill:#0d1b3e}
+  .dc-mile .msub{font-size:14px;fill:#6b7493}
+  /* Caption (Scene 6) */
+  .dc-caption{position:absolute;left:0;right:0;bottom:28px;text-align:center;padding:0 40px;font-size:.78rem;line-height:1.55;color:#8b93ad;opacity:0;z-index:3}
+  /* Chain (Scene 7) */
+  .dc-chain{position:absolute;left:0;right:0;top:55%;transform:translateY(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 6px;padding:0 30px;z-index:6;pointer-events:none}
+  .dc-chain .step{opacity:0;transform:translateY(8px);display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:clamp(.8rem,1.5vw,1.04rem);color:#0d1b3e;background:#f3f6fc;border:1px solid #e3e9f4;padding:9px 15px;border-radius:999px;white-space:nowrap}
+  .dc-chain .step .ar{color:#02b5ff;font-weight:800}
+  .dc-chain .step.last{background:linear-gradient(100deg,rgba(2,181,255,.08),rgba(255,117,31,.1));border-color:#ffd9bf;color:#c1571a}
+  /* Closing (Scene 8) */
+  .dc-close{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:0 30px;z-index:7;pointer-events:none}
+  .dc-close p{opacity:0;font-size:clamp(1.05rem,2.4vw,1.55rem);font-weight:600;color:#46506e;margin:2px 0}
+  .dc-close .brand{opacity:0;margin-top:22px}
+  .dc-close .brand b{display:block;font-size:clamp(1.3rem,3.2vw,2.05rem);font-weight:800;letter-spacing:.05em;color:#0d1b3e}
+  .dc-close .brand span{font-size:clamp(.78rem,1.6vw,.95rem);color:#6b7493;letter-spacing:.02em}
+  .dc-replay{position:absolute;right:16px;bottom:14px;z-index:9;background:#fff;border:1px solid #e3e9f4;color:#46506e;font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;opacity:0;transition:opacity .35s;display:inline-flex;align-items:center;gap:6px}
+  .dc-stage:hover .dc-replay{opacity:1}
+  /* Timeline (triggered by .play) */
+  .dc-stage.play .dc-kicker{animation:dcFade .56s ease .21s forwards}
+  .dc-stage.play .dc-head{animation:dcRise .7s cubic-bezier(.2,.7,.2,1) .63s forwards}
+  .dc-stage.play .dc-title{animation:dcTitleMove .84s cubic-bezier(.4,0,.2,1) 1.47s forwards, dcFadeOut .56s ease 14.56s forwards}
+  .dc-stage.play .dc-chartwrap{animation:dcChartIn .7s cubic-bezier(.4,0,.2,1) 1.82s forwards, dcDim .77s ease 9.45s forwards}
+  .dc-stage.play .dc-line{animation:dcDraw 4.9s cubic-bezier(.45,.05,.25,1) 2.52s forwards}
+  .dc-stage.play .dc-area{animation:dcFade 1.05s ease 6.02s forwards}
+  .dc-stage.play .dc-end{animation:dcFade .7s ease 7.14s forwards}
+  .dc-stage.play .dc-end .halo{animation:dcPulse 2.8s ease-in-out 7.91s infinite}
+  .dc-stage.play .dc-caption{animation:dcFade .7s ease 7.84s forwards, dcFadeOut .49s ease 9.17s forwards}
+  .dc-stage.play .m1{animation:dcMile 1.47s ease 2.94s forwards}
+  .dc-stage.play .m2{animation:dcMile 1.47s ease 3.71s forwards}
+  .dc-stage.play .m3{animation:dcMile 1.47s ease 4.48s forwards}
+  .dc-stage.play .m4{animation:dcMile 1.47s ease 5.32s forwards}
+  .dc-stage.play .m5{animation:dcMile 1.47s ease 6.16s forwards}
+  .dc-stage.play .m6{animation:dcMile 1.47s ease 7.0s forwards}
+  .dc-stage.play .dc-chain{animation:dcFadeOut .49s ease 14.56s forwards}
+  .dc-stage.play .dc-chain .s1{animation:dcStep .42s ease 9.94s forwards}
+  .dc-stage.play .dc-chain .s2{animation:dcStep .42s ease 10.43s forwards}
+  .dc-stage.play .dc-chain .s3{animation:dcStep .42s ease 10.92s forwards}
+  .dc-stage.play .dc-chain .s4{animation:dcStep .42s ease 11.41s forwards}
+  .dc-stage.play .dc-chain .s5{animation:dcStep .42s ease 11.9s forwards}
+  .dc-stage.play .dc-chain .s6{animation:dcStep .42s ease 12.39s forwards}
+  .dc-stage.play .dc-chain .s7{animation:dcStep .42s ease 12.88s forwards}
+  .dc-stage.play .dc-close .l1{animation:dcRise .7s ease 14.84s forwards}
+  .dc-stage.play .dc-close .l2{animation:dcRise .7s ease 15.82s forwards}
+  .dc-stage.play .dc-close .l3{animation:dcRise .7s ease 16.8s forwards}
+  .dc-stage.play .dc-close .brand{animation:dcRise .77s ease 17.92s forwards}
+  @keyframes dcFade{to{opacity:1}}
+  @keyframes dcFadeOut{to{opacity:0}}
+  @keyframes dcRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes dcDraw{to{stroke-dashoffset:0}}
+  @keyframes dcChartIn{to{opacity:1;transform:translateY(0)}}
+  @keyframes dcDim{to{opacity:.3}}
+  @keyframes dcMile{0%{opacity:0}18%{opacity:1}72%{opacity:1}100%{opacity:0}}
+  @keyframes dcStep{to{opacity:1;transform:none}}
+  @keyframes dcPulse{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.55);opacity:.04}}
+  @keyframes dcTitleMove{to{top:22px;transform:translateY(0) scale(.7)}}
+  @media(prefers-reduced-motion:reduce){
+    .dc-title{position:static;transform:none;margin-bottom:16px}
+    .dc-kicker,.dc-head,.dc-chartwrap,.dc-area,.dc-end{opacity:1!important;transform:none!important}
+    .dc-chartwrap{position:static;height:300px}
+    .dc-line{stroke-dashoffset:0!important;animation:none!important}
+    .dc-caption{position:static;opacity:1!important;margin-top:14px}
+    .dc-chain,.dc-close,.dc-replay{display:none}
+    .dc-card{min-height:auto}
+  }
+
+  /* Inside (offer) */
+  .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .ocard{border-radius:var(--radius);padding:32px;border:1px solid #e4ebf6;background:#fff;box-shadow:0 10px 30px rgba(0,2,92,.06);position:relative;overflow:hidden}
+  .ocard::before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,var(--blue),var(--orange))}
+  .ico{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(2,181,255,.12),rgba(255,117,31,.12))}
+  .ico svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:1.9}
+  .ocard h3{font-size:1.32rem;color:var(--navy);margin-bottom:14px}
+  .ocard ul{list-style:none}
+  .ocard li{display:flex;gap:11px;align-items:center;padding:7px 0;font-size:.98rem}
+  .ocard li svg{width:18px;height:18px;flex:0 0 auto;stroke:var(--blue);fill:none;stroke-width:2.4}
+
+  /* Who */
+  .audience{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .aud{padding:30px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,#fff,#f7faff);text-align:center}
+  .aud .ico{margin:0 auto 16px;background:linear-gradient(135deg,rgba(2,181,255,.14),rgba(255,117,31,.14))}
+  .aud h4{color:var(--navy);font-size:1.16rem;margin-bottom:6px}
+  .aud p{color:var(--slate);font-size:.94rem}
+
+  /* Mentor */
+  /* ===== EBI Ecosystem flywheel ===== */
+  .ecosystem{position:relative;color:#fff;overflow:hidden;background:radial-gradient(1000px 560px at 50% -10%,rgba(2,181,255,.16),transparent 60%),radial-gradient(720px 520px at 0% 120%,rgba(255,117,31,.08),transparent 55%),linear-gradient(160deg,#060c42,#00011c)}
+  .ecosystem .section-head{position:relative}
+  .ecosystem .section-head h2{color:#fff}
+  .ecosystem .kicker{color:var(--blue);display:flex;align-items:center;justify-content:center;gap:13px;margin-bottom:16px}
+  .ecosystem .kicker::before,.ecosystem .kicker::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--blue))}
+  .ecosystem .kicker::after{background:linear-gradient(90deg,var(--blue),transparent)}
+  .ecosystem .section-head .title{background:linear-gradient(100deg,#7fe0ff,#fff 46%,#ff9a4d);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;text-shadow:0 0 60px rgba(2,181,255,.25)}
+  .eco-subhead{text-align:center;color:rgba(255,255,255,.66);font-size:1.04rem;max-width:600px;margin:16px auto 0;line-height:1.6}
+  .eco-particles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .eco-particles i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:rgba(160,210,255,.55);filter:blur(.4px);opacity:0;animation:floatP linear infinite}
+  .eco-stage{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;max-width:1020px;margin:30px auto 0}
+  .eco-wheel{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1}
+  .eco-svg{width:100%;height:100%;overflow:visible}
+  .eco-ring{transform-box:fill-box;transform-origin:center}
+  .ecosystem.play .eco-ring{animation:ecoSpin 90s linear infinite}
+  @keyframes ecoSpin{to{transform:rotate(360deg)}}
+  .eco-arc{stroke:rgba(127,180,255,.3);stroke-width:6}
+  .ecosystem.play .ar0{animation:arcGlow 5.6s ease 5.4s infinite}
+  .ecosystem.play .ar1{animation:arcGlow 5.6s ease 6.2s infinite}
+  .ecosystem.play .ar2{animation:arcGlow 5.6s ease 7.0s infinite}
+  .ecosystem.play .ar3{animation:arcGlow 5.6s ease 7.8s infinite}
+  .ecosystem.play .ar4{animation:arcGlow 5.6s ease 8.6s infinite}
+  .ecosystem.play .ar5{animation:arcGlow 5.6s ease 9.4s infinite}
+  .ecosystem.play .ar6{animation:arcGlow 5.6s ease 10.2s infinite}
+  @keyframes arcGlow{0%{stroke:rgba(127,180,255,.3);stroke-width:6}8%{stroke:#ff751f;stroke-width:10;filter:drop-shadow(0 0 12px rgba(255,117,31,.85))}26%{stroke:rgba(127,180,255,.3);stroke-width:6;filter:none}100%{stroke:rgba(127,180,255,.3);stroke-width:6}}
+  .eco-spoke{opacity:0}
+  .eco-line{stroke:url(#ecoLine);stroke-width:2;stroke-dasharray:230;stroke-dashoffset:230}
+  .eco-node{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .eco-node .glass{fill:url(#ecoNode);stroke:rgba(160,210,255,.55);stroke-width:1.5}
+  .eco-node .glow{fill:#02b5ff;opacity:0;transition:opacity .3s}
+  .eco-node .active{fill:none;stroke:#7fe0ff;stroke-width:3;opacity:0}
+  .eco-lab{fill:rgba(255,255,255,.9);font-size:16px;font-weight:600}
+  .eco-spoke{cursor:default}
+  .eco-spoke:hover .eco-node{transform:scale(1.14)}
+  .eco-spoke:hover .glow{opacity:.45}
+  .eco-spoke:hover .eco-line{stroke-width:3.2;filter:drop-shadow(0 0 6px rgba(2,181,255,.7))}
+  .eco-spoke:hover .eco-lab{fill:#fff}
+  .eco-core{opacity:0}
+  .eco-core-breath{transform-box:fill-box;transform-origin:center}
+  .ecosystem.play .eco-core-breath{animation:ecoBreath 4.5s ease-in-out 1.2s infinite}
+  @keyframes ecoBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .eco-core-glow{transform-box:fill-box;transform-origin:center;opacity:.35}
+  .ecosystem.play .eco-core-glow{animation:ecoHeart 3.4s ease-in-out 1.6s infinite}
+  @keyframes ecoHeart{0%,100%{opacity:.32;transform:scale(1)}50%{opacity:.1;transform:scale(1.4)}}
+  .eco-dfsq text{opacity:0}
+  /* timeline */
+  .ecosystem.play .eco-core{animation:dcFade 1.1s ease .4s forwards}
+  .ecosystem.play .s0{animation:dcFade .8s ease 1.3s forwards}
+  .ecosystem.play .s1{animation:dcFade .8s ease 1.85s forwards}
+  .ecosystem.play .s2{animation:dcFade .8s ease 2.4s forwards}
+  .ecosystem.play .s3{animation:dcFade .8s ease 2.95s forwards}
+  .ecosystem.play .s4{animation:dcFade .8s ease 3.5s forwards}
+  .ecosystem.play .s5{animation:dcFade .8s ease 4.05s forwards}
+  .ecosystem.play .s6{animation:dcFade .8s ease 4.6s forwards}
+  .ecosystem.play .s0 .eco-line{animation:ecoDraw .9s ease 1.3s forwards}
+  .ecosystem.play .s1 .eco-line{animation:ecoDraw .9s ease 1.85s forwards}
+  .ecosystem.play .s2 .eco-line{animation:ecoDraw .9s ease 2.4s forwards}
+  .ecosystem.play .s3 .eco-line{animation:ecoDraw .9s ease 2.95s forwards}
+  .ecosystem.play .s4 .eco-line{animation:ecoDraw .9s ease 3.5s forwards}
+  .ecosystem.play .s5 .eco-line{animation:ecoDraw .9s ease 4.05s forwards}
+  .ecosystem.play .s6 .eco-line{animation:ecoDraw .9s ease 4.6s forwards}
+  @keyframes ecoDraw{to{stroke-dashoffset:0}}
+  .ecosystem.play .en0 .active{animation:ecoPulse 5.6s ease 5.4s infinite}
+  .ecosystem.play .en1 .active{animation:ecoPulse 5.6s ease 6.2s infinite}
+  .ecosystem.play .en2 .active{animation:ecoPulse 5.6s ease 7.0s infinite}
+  .ecosystem.play .en3 .active{animation:ecoPulse 5.6s ease 7.8s infinite}
+  .ecosystem.play .en4 .active{animation:ecoPulse 5.6s ease 8.6s infinite}
+  .ecosystem.play .en5 .active{animation:ecoPulse 5.6s ease 9.4s infinite}
+  .ecosystem.play .en6 .active{animation:ecoPulse 5.6s ease 10.2s infinite}
+  @keyframes ecoPulse{0%{opacity:0;stroke-width:3}8%{opacity:.9;stroke-width:5}24%{opacity:0;stroke-width:3}100%{opacity:0}}
+  .ecosystem.play .eco-dfsq .d0{animation:dcFade 1s ease 6.6s forwards}
+  .ecosystem.play .eco-dfsq .d1{animation:dcFade 1s ease 6.9s forwards}
+  .ecosystem.play .eco-dfsq .d2{animation:dcFade 1s ease 7.2s forwards}
+  .ecosystem.play .eco-dfsq .d3{animation:dcFade 1s ease 7.5s forwards}
+  /* captions */
+  .eco-caps{position:relative;height:236px;overflow-y:auto;border:1px solid rgba(2,181,255,.22);border-radius:20px;background:rgba(255,255,255,.04);padding:0 26px;opacity:0;scroll-snap-type:y mandatory;perspective:1000px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .eco-caps::-webkit-scrollbar{display:none}
+  .eco-caps::before,.eco-caps::after{content:"";display:block;height:48px}
+  .eco-cap{min-height:140px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:center;transform-origin:center;backface-visibility:hidden;will-change:transform,opacity}
+  .eco-cap .tag{font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:12px}
+  .eco-cap.final .tag{color:var(--orange)}
+  .eco-cap .keys{font-size:.84rem;letter-spacing:1px;color:var(--blue);font-weight:600;margin-bottom:10px}
+  .eco-cap.final .keys{color:#fff;font-family:'STKaiti','KaiTi','Songti SC','Noto Serif SC',serif;font-size:1.3rem;letter-spacing:.12em}
+  .eco-cap p{color:rgba(255,255,255,.8);font-size:1.06rem;line-height:1.6;max-width:360px}
+  .ecosystem.play .eco-caps{animation:dcFade .9s ease 1.2s forwards}
+  @media(prefers-reduced-motion:reduce){
+    .eco-particles{display:none}
+    .eco-spoke,.eco-core{opacity:1!important;animation:none!important}
+    .eco-line{stroke-dashoffset:0!important;animation:none!important}
+    .eco-dfsq text{opacity:.8!important}
+    .eco-caps{opacity:1!important}
+  }
+
+  /* Quotes */
+  .qg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .q{background:#fff;border:1px solid #e4ebf6;border-radius:var(--radius);padding:26px;box-shadow:0 8px 24px rgba(0,2,92,.05)}
+  .q .stars{display:flex;gap:3px;margin-bottom:12px}
+  .q .stars svg{width:16px;height:16px;fill:var(--orange)}
+  .q p{font-size:.98rem;margin-bottom:16px}
+  .q .who{display:flex;align-items:center;gap:11px}
+  .q .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--orange))}
+  .q .who b{display:block;color:var(--navy);font-size:.9rem}
+  .q .who span{font-size:.8rem;color:var(--slate)}
+
+  /* FAQ */
+  .faq{background:var(--mist)}
+  .faq-list{max-width:780px;margin:0 auto}
+  .qa{background:#fff;border:1px solid #e4ebf6;border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .qa summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;color:var(--navy);font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::after{content:"+";font-size:1.5rem;color:var(--blue);font-weight:400;transition:transform .2s}
+  .qa[open] summary::after{transform:rotate(45deg)}
+  .qa .a{padding:0 24px 22px;color:var(--slate);font-size:.98rem}
+
+  /* Register (final) */
+  .register{position:relative;color:#fff;overflow:hidden;background:radial-gradient(700px 400px at 50% 0,rgba(2,181,255,.24),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy-deep))}
+  .register .section-head h2,.register .section-head .kicker{color:#fff}
+  .register .kicker{color:var(--blue)} .register .section-head p{color:rgba(255,255,255,.82)}
+  .reg-card{max-width:560px;margin:0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(2,181,255,.24);border-radius:22px;padding:34px;backdrop-filter:blur(8px);box-shadow:0 30px 90px rgba(0,0,0,.35)}
+  .field{margin-bottom:14px;text-align:left}
+  .field label{display:block;font-size:.8rem;color:rgba(255,255,255,.72);margin-bottom:6px;font-weight:500}
+  .field input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,1,31,.5);color:#fff;font-size:1rem;outline:none;transition:border .15s,box-shadow .15s}
+  .field input::placeholder{color:rgba(255,255,255,.4)}
+  .field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(2,181,255,.2)}
+  .reg-card .btn{width:100%;justify-content:center;margin-top:8px}
+  .reg-note{font-size:.78rem;color:rgba(255,255,255,.55);text-align:center;margin-top:14px}
+  .seats{text-align:center;color:var(--orange);font-weight:600;font-size:.9rem;margin-top:18px}
+  .reg-success{display:none;text-align:center;padding:14px 0}
+  .reg-success .check{width:60px;height:60px;border-radius:50%;background:rgba(2,181,255,.15);display:grid;place-items:center;margin:0 auto 14px}
+  .reg-success .check svg{width:30px;height:30px;stroke:var(--blue);fill:none;stroke-width:3}
+
+  /* Footer */
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.6);padding:56px 0 32px}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-top h5{color:#fff;font-size:.92rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+  .foot-top a{display:block;color:rgba(255,255,255,.6);padding:5px 0;font-size:.94rem}
+  .foot-top a:hover{color:var(--blue)}
+  .foot-brand p{font-size:.92rem;max-width:330px;margin-top:14px;line-height:1.7}
+  .disclaimer{font-size:.76rem;color:rgba(255,255,255,.4);margin-top:28px;line-height:1.7;max-width:920px}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:24px;font-size:.84rem;color:rgba(255,255,255,.45)}
+
+  /* WhatsApp float */
+  .wa-float{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;z-index:90;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:34px;height:34px;fill:#fff}
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);opacity:.55;animation:waPulse 2.2s ease-out infinite;z-index:-1}
+  @keyframes waPulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:960px){
+    .offer-grid{grid-template-columns:1fr}
+    .audience,.qg{grid-template-columns:1fr 1fr}
+    .pyr-stage{grid-template-columns:1fr;gap:14px}
+    .pyr-zone{height:330px}
+    .pyr{transform:translateX(-50%) scale(.6);transform-origin:bottom center}
+    .eco-stage{grid-template-columns:1fr;gap:14px}
+    .eco-wheel{max-width:380px}
+    .eco-caps{margin-top:6px}
+    .eco-lab{font-size:19px}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    section{padding:62px 0}
+    .nav-right .btn-primary{display:none}
+    .counters .wrap{grid-template-columns:1fr 1fr;gap:24px 10px}
+    .journey-track{grid-template-columns:1fr 1fr;gap:32px 0}.jrail{display:none}
+    .audience,.qg,.foot-top{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== WhatsApp floating button (replace number) ===== -->
+<a class="wa-float" id="waBtn" href="https://wa.me/601118990239?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Elite%20by%20Infinity" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.8.9.9-4.7-.3-.4c-1-1.6-1.5-3.4-1.5-5.3C4.7 9.4 9.4 4.7 16 4.7S27.3 9.4 27.3 16 22.6 24.8 16 24.8zm6.5-7.9c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.2-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.6-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.1-.3-.2-.7-.4z"/></svg>
+</a>
+
+<!-- ===== Nav ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <svg class="mark tile" viewBox="0 0 527 524" width="44" height="44">
+        <rect x="0" y="0" width="527" height="524" rx="92" fill="#00025c"/>
+        <rect class="sq-b" x="40" y="40" width="322" height="369" rx="5"/>
+        <rect class="sq-o" x="156" y="109" width="331" height="375" rx="5"/>
+        <g class="e"><rect x="156" y="109" width="68" height="300"/><rect x="156" y="109" width="206" height="68"/><rect x="156" y="223" width="166" height="56"/><rect x="156" y="341" width="206" height="68"/></g>
+      </svg>
+      <span>ELITE BY INFINITY<small>Learn and Earn</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#method">The Method</a>
+      <a href="#inside">Inside EBI</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language / 语言">
+        <button type="button" class="lang-opt active" data-lang="en">EN</button>
+        <button type="button" class="lang-opt" data-lang="zh">中文</button>
+      </div>
+      <a href="#register" class="btn btn-primary">Reserve Free Seat</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="brush" aria-hidden="true">
+      <span class="bc b1 cn">道</span><span class="bc b2 cn">法</span><span class="bc b3 cn">术</span><span class="bc b4 cn">器</span>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> Free Live Masterclass</span>
+      <h1>The way of <span class="grad">Trade</span></h1>
+      <p class="sub">Trading community built on <span class="cn">道法术器</span> — The Way · The Framework · The Execution · The Edge</p>
+      <div class="hero-cta">
+        <a href="#register" class="btn btn-primary btn-lg">Reserve Free Seat</a>
+        <a href="#method" class="btn btn-ghost btn-lg">See the Method</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Counters ===== -->
+<div class="counters">
+  <div class="wrap">
+    <div class="c"><b data-target="4">0</b><span>Core Pillars</span></div>
+    <div class="c"><b data-target="3" data-suffix="+">0</b><span>Levels Welcome</span></div>
+    <div class="c"><b data-static="∞">∞</b><span>Community</span></div>
+    <div class="c"><b data-static="LIVE">LIVE</b><span>Mentorship</span></div>
+  </div>
+</div>
+
+<!-- ===== Method (DFSQ Pyramid) ===== -->
+<section class="method" id="method">
+  <div class="pyr-particles" aria-hidden="true">
+    <i style="left:8%;width:3px;height:3px;animation-duration:15s;animation-delay:0s"></i>
+    <i style="left:18%;width:5px;height:5px;animation-duration:19s;animation-delay:3s"></i>
+    <i style="left:27%;width:3px;height:3px;animation-duration:13s;animation-delay:6s"></i>
+    <i style="left:36%;width:4px;height:4px;animation-duration:21s;animation-delay:1s"></i>
+    <i style="left:44%;width:3px;height:3px;animation-duration:17s;animation-delay:8s"></i>
+    <i style="left:52%;width:5px;height:5px;animation-duration:23s;animation-delay:4s"></i>
+    <i style="left:60%;width:3px;height:3px;animation-duration:14s;animation-delay:9s"></i>
+    <i style="left:68%;width:4px;height:4px;animation-duration:18s;animation-delay:2s"></i>
+    <i style="left:76%;width:3px;height:3px;animation-duration:20s;animation-delay:7s"></i>
+    <i style="left:84%;width:5px;height:5px;animation-duration:16s;animation-delay:5s"></i>
+    <i style="left:92%;width:3px;height:3px;animation-duration:22s;animation-delay:10s"></i>
+    <i style="left:13%;width:4px;height:4px;animation-duration:24s;animation-delay:11s"></i>
+    <i style="left:48%;width:3px;height:3px;animation-duration:19s;animation-delay:13s"></i>
+    <i style="left:80%;width:4px;height:4px;animation-duration:15s;animation-delay:12s"></i>
+  </div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">The Core Philosophy</span>
+      <h2 class="title">The DFSQ Pyramid</h2>
+    </div>
+    <p class="pyr-sub reveal">One framework. Four pillars.</p>
+    <div class="pyr-divider reveal" aria-hidden="true"><span></span><i></i><span></span></div>
+
+    <div class="pyr-stage">
+      <!-- Pyramid -->
+      <div class="pyr-zone" id="pyrZone">
+        <div class="pyr-glow"></div>
+        <div class="pyr" id="pyr">
+          <div class="pyr-layer pl1"><div class="pyr-face"><span class="han cn">道</span><span class="ttl">THE WAY</span><span class="word">Mindset</span></div></div>
+          <div class="pyr-layer pl2"><div class="pyr-face"><span class="han cn">法</span><span class="ttl">THE FRAMEWORK</span><span class="word">Process</span></div></div>
+          <div class="pyr-layer pl3"><div class="pyr-face"><span class="han cn">术</span><span class="ttl">THE EXECUTION</span><span class="word">Skill</span></div></div>
+          <div class="pyr-layer pl4"><div class="pyr-face"><span class="han cn">器</span><span class="ttl">THE EDGE</span><span class="word">Tools</span></div></div>
+        </div>
+      </div>
+
+      <!-- Side captions (cross-fade with assembly) -->
+      <div class="pyr-caps">
+        <div class="pyr-cap cap1"><div class="tag"><span class="d" style="background:#02b5ff"></span><span class="h cn">器</span> The Edge</div><div class="keys">Tools · Technology · Environment</div><p>The edge that scales. The right tools amplify your advantage — but tools alone never create mastery.</p></div>
+        <div class="pyr-cap cap2"><div class="tag"><span class="d" style="background:#5b8fd6"></span><span class="h cn">术</span> The Execution</div><div class="keys">Skill · Strategy · Tactics</div><p>The art of execution. Skill turns knowledge into results — edge is earned, not given.</p></div>
+        <div class="pyr-cap cap3"><div class="tag"><span class="d" style="background:#0a8fd6"></span><span class="h cn">法</span> The Framework</div><div class="keys">Process · Rules · System</div><p>The structure that guides. A proven framework brings consistency to chaos.</p></div>
+        <div class="pyr-cap cap4"><div class="tag"><span class="d" style="background:#ff751f"></span><span class="h cn">道</span> The Way</div><div class="keys">Discipline · Psychology · Patience</div><p>The foundation of all. Your mindset shapes every outcome — everything rests here.</p></div>
+        <div class="pyr-cap cap-final final"><div class="tag"><span class="d" style="background:linear-gradient(135deg,#02b5ff,#ff751f)"></span>Where EBI comes in</div><div class="keys">Mindset · Framework · Execution · Edge</div><p>Most traders chase better tools. Elite traders build from the foundation up — EBI develops all four.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Journey ===== -->
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Your Path</span>
+      <h2 class="title">From guessing to winning</h2>
+    </div>
+    <div class="journey-track">
+      <div class="jrail"></div>
+      <div class="jstep">
+        <div class="jdot"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></div>
+        <h4>Start</h4><p>Any level, day one</p>
+      </div>
+      <div class="jstep">
+        <div class="jdot"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h4>System</h4><p>Learn DFSQ</p>
+      </div>
+      <div class="jstep">
+        <div class="jdot"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="11" r="2.4"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1.5-3.5 3.5-3.5"/></svg></div>
+        <h4>Community</h4><p>Grow together</p>
+      </div>
+      <div class="jstep">
+        <div class="jdot"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0V4zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"/></svg></div>
+        <h4>Win</h4><p>Trade with edge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Discipline compounds (cinematic) ===== -->
+<section class="growth" id="growth">
+  <div class="wrap">
+    <div class="dc-stage" id="dcStage">
+      <div class="dc-card">
+
+        <!-- Scene 1: Title (persists through Scene 7) -->
+        <div class="dc-title">
+          <div class="dc-kicker">Why It Works</div>
+          <div class="dc-head">Discipline <span class="g">compounds</span></div>
+        </div>
+
+        <!-- Scenes 2–7: Chart -->
+        <div class="dc-chartwrap">
+          <svg class="dc-chart" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrative curve: skill and discipline compounding over time">
+            <defs>
+              <linearGradient id="dcg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#02b5ff"/><stop offset=".55" stop-color="#13c4bf"/><stop offset="1" stop-color="#ff751f"/>
+              </linearGradient>
+              <linearGradient id="dca" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(19,196,191,.22)"/><stop offset="1" stop-color="rgba(19,196,191,0)"/>
+              </linearGradient>
+            </defs>
+            <g class="dc-grid">
+              <line x1="70" y1="60" x2="70" y2="380"/>
+              <line x1="70" y1="380" x2="960" y2="380"/>
+              <line x1="70" y1="300" x2="960" y2="300"/>
+              <line x1="70" y1="220" x2="960" y2="220"/>
+              <line x1="70" y1="140" x2="960" y2="140"/>
+            </g>
+            <path class="dc-area" d="M70 360 C 200 356,320 350,430 332 C 540 314,620 280,700 230 C 790 174,880 110,945 55 L945 380 L70 380 Z"/>
+            <path class="dc-line" d="M70 360 C 200 356,320 350,430 332 C 540 314,620 280,700 230 C 790 174,880 110,945 55"/>
+            <g class="dc-end">
+              <circle class="halo" cx="945" cy="55" r="20"/>
+              <circle cx="945" cy="55" r="7" fill="#ff751f" stroke="#fff" stroke-width="3"/>
+            </g>
+            <!-- Scene 4: milestones -->
+            <g class="dc-mile m1"><circle class="mdot" cx="200" cy="356" r="6" stroke="#02b5ff"/><text class="mlab" x="200" y="326" text-anchor="middle">Month 1</text><text class="msub" x="200" y="344" text-anchor="middle">Fewer impulsive trades</text></g>
+            <g class="dc-mile m2"><circle class="mdot" cx="340" cy="346" r="6" stroke="#02b5ff"/><text class="mlab" x="340" y="316" text-anchor="middle">Month 3</text><text class="msub" x="340" y="334" text-anchor="middle">Better decision-making</text></g>
+            <g class="dc-mile m3"><circle class="mdot" cx="470" cy="322" r="6" stroke="#13c4bf"/><text class="mlab" x="470" y="292" text-anchor="middle">Month 6</text><text class="msub" x="470" y="310" text-anchor="middle">Improved risk management</text></g>
+            <g class="dc-mile m4"><circle class="mdot" cx="640" cy="262" r="6" stroke="#13c4bf"/><text class="mlab" x="640" y="232" text-anchor="middle">Year 1</text><text class="msub" x="640" y="250" text-anchor="middle">More consistency</text></g>
+            <g class="dc-mile m5"><circle class="mdot" cx="800" cy="150" r="6" stroke="#ff9a4d"/><text class="mlab" x="780" y="120" text-anchor="end">Year 3</text><text class="msub" x="780" y="138" text-anchor="end">Greater confidence</text></g>
+            <g class="dc-mile m6"><circle class="mdot" cx="912" cy="78" r="6" stroke="#ff751f"/><text class="mlab" x="892" y="58" text-anchor="end">Year 5</text><text class="msub" x="892" y="76" text-anchor="end">Professional mindset</text></g>
+            <text class="dc-axis" x="70" y="406" text-anchor="start">Day 1</text>
+            <text class="dc-axis" x="960" y="406" text-anchor="end">Over Time</text>
+            <text class="dc-axis" x="30" y="220" text-anchor="middle" transform="rotate(-90 30 220)">Skill &amp; Discipline</text>
+          </svg>
+        </div>
+
+        <!-- Scene 6: Caption -->
+        <div class="dc-caption">Illustrative concept only. Growth in skill &amp; discipline through consistent execution — not a profit forecast. Trading involves risk.</div>
+
+        <!-- Scene 7: The compounding effect -->
+        <div class="dc-chain" aria-hidden="true">
+          <span class="step s1">Discipline</span>
+          <span class="step s2"><span class="ar">&rarr;</span>Better Decisions</span>
+          <span class="step s3"><span class="ar">&rarr;</span>Better Risk Management</span>
+          <span class="step s4"><span class="ar">&rarr;</span>More Consistency</span>
+          <span class="step s5"><span class="ar">&rarr;</span>More Capital Preserved</span>
+          <span class="step s6"><span class="ar">&rarr;</span>Bigger Opportunities</span>
+          <span class="step s7 last"><span class="ar">&rarr;</span>Wealth</span>
+        </div>
+
+        <!-- Scene 8: Closing -->
+        <div class="dc-close" aria-hidden="true">
+          <p class="l1">Most traders focus on profits.</p>
+          <p class="l2">Professionals focus on process.</p>
+          <p class="l3">Because process compounds.</p>
+          <div class="brand"><b>ELITE BY INFINITY</b><span>Trade Better &middot; Earn More &middot; Build Residual Income</span></div>
+        </div>
+
+      </div>
+      <button class="dc-replay" id="dcReplay" type="button" aria-label="Replay animation">&#8635; Replay</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Inside EBI ===== -->
+<section id="inside">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Inside Elite By Infinity</span>
+      <h2 class="title">What you get</h2>
+    </div>
+    <div class="offer-grid">
+      <div class="ocard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h6v16H5a2 2 0 0 0-2 2V5zM21 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2V5z"/></svg></div>
+        <h3>Structured DFSQ Courses</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Step-by-step, The Way → The Edge</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Beginner to advanced</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Templates you keep for life</li>
+        </ul>
+      </div>
+      <div class="ocard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 20c0-2.4 1.2-4 4-4"/></svg></div>
+        <h3>Community &amp; Mentorship</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Private trader community</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Real mentor feedback</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Accountability that sticks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Who ===== -->
+<section id="who">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Who It's For</span>
+      <h2 class="title">Every trader who wants to win</h2>
+    </div>
+    <div class="audience">
+      <div class="aud reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5zM2 8v6M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h4>The Beginner</h4><p>Learn the right way from day one.</p>
+      </div>
+      <div class="aud reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7M14 5h5v5"/></svg></div>
+        <h4>The Struggler</h4><p>Trade lost? Get a real system.</p>
+      </div>
+      <div class="aud reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3-6.3-4.6L5.7 21 8 14 2 9.7h7.6L12 2z"/></svg></div>
+        <h4>The Serious</h4><p>Sharpen your edge to mastery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Mentor ===== -->
+<section class="ecosystem" id="ecosystem">
+  <div class="eco-particles" aria-hidden="true">
+    <i style="left:10%;width:3px;height:3px;animation-duration:16s;animation-delay:0s"></i>
+    <i style="left:22%;width:5px;height:5px;animation-duration:20s;animation-delay:4s"></i>
+    <i style="left:34%;width:3px;height:3px;animation-duration:14s;animation-delay:7s"></i>
+    <i style="left:46%;width:4px;height:4px;animation-duration:22s;animation-delay:2s"></i>
+    <i style="left:57%;width:3px;height:3px;animation-duration:18s;animation-delay:9s"></i>
+    <i style="left:68%;width:5px;height:5px;animation-duration:24s;animation-delay:5s"></i>
+    <i style="left:79%;width:3px;height:3px;animation-duration:15s;animation-delay:11s"></i>
+    <i style="left:90%;width:4px;height:4px;animation-duration:19s;animation-delay:3s"></i>
+    <i style="left:16%;width:4px;height:4px;animation-duration:23s;animation-delay:12s"></i>
+    <i style="left:62%;width:3px;height:3px;animation-duration:17s;animation-delay:14s"></i>
+  </div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">The EBI Ecosystem</span>
+      <h2 class="title">Growth Creates Growth</h2>
+    </div>
+    <p class="eco-subhead reveal">Most traders focus on finding the perfect strategy. Elite traders focus on building the right environment.</p>
+
+    <div class="eco-stage">
+      <!-- Flywheel -->
+      <div class="eco-wheel" id="ecoWheel">
+        <svg class="eco-svg" viewBox="0 0 640 640" role="img" aria-label="The EBI growth flywheel">
+          <defs>
+            <radialGradient id="ecoSphere" cx="42%" cy="36%" r="72%">
+              <stop offset="0" stop-color="#7fe0ff"/><stop offset=".45" stop-color="#0a86d6"/><stop offset="1" stop-color="#021d6e"/>
+            </radialGradient>
+            <radialGradient id="ecoNode" cx="38%" cy="32%" r="75%">
+              <stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset=".45" stop-color="rgba(120,200,255,.22)"/><stop offset="1" stop-color="rgba(20,60,140,.14)"/>
+            </radialGradient>
+            <radialGradient id="ecoCoreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="rgba(2,181,255,.65)"/><stop offset="1" stop-color="rgba(2,181,255,0)"/>
+            </radialGradient>
+            <linearGradient id="ecoLine" gradientUnits="userSpaceOnUse" x1="320" y1="320" x2="320" y2="90">
+              <stop offset="0" stop-color="rgba(2,181,255,.8)"/><stop offset="1" stop-color="rgba(127,224,255,.45)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- faint rotating outer halo -->
+          <g class="eco-ring">
+            <circle cx="320" cy="320" r="278" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1" stroke-dasharray="2 12"/>
+          </g>
+          <!-- circle behind the points: 7 arcs that glow orange as each node fires -->
+          <g class="eco-arcs" fill="none" stroke-linecap="round">
+            <path class="eco-arc ar0" d="M215.9 103.8 A240 240 0 0 1 424.1 103.8"/>
+            <path class="eco-arc ar1" d="M424.1 103.8 A240 240 0 0 1 554.0 266.6"/>
+            <path class="eco-arc ar2" d="M554.0 266.6 A240 240 0 0 1 507.6 469.6"/>
+            <path class="eco-arc ar3" d="M507.6 469.6 A240 240 0 0 1 320 560"/>
+            <path class="eco-arc ar4" d="M320 560 A240 240 0 0 1 132.4 469.6"/>
+            <path class="eco-arc ar5" d="M132.4 469.6 A240 240 0 0 1 86.0 266.6"/>
+            <path class="eco-arc ar6" d="M86.0 266.6 A240 240 0 0 1 215.9 103.8"/>
+          </g>
+
+          <!-- spokes (line + node + label) -->
+          <g class="eco-spoke s0 en0"><line class="eco-line" x1="320" y1="320" x2="320" y2="105"/><g class="eco-node"><circle class="glow" cx="320" cy="105" r="38"/><circle class="active" cx="320" cy="105" r="33"/><circle class="glass" cx="320" cy="105" r="30"/></g><text class="eco-lab" x="320" y="61" text-anchor="middle">Community</text></g>
+          <g class="eco-spoke s1 en1"><line class="eco-line" x1="320" y1="320" x2="488" y2="186"/><g class="eco-node"><circle class="glow" cx="488" cy="186" r="38"/><circle class="active" cx="488" cy="186" r="33"/><circle class="glass" cx="488" cy="186" r="30"/></g><text class="eco-lab" x="528" y="191" text-anchor="start">Accountability</text></g>
+          <g class="eco-spoke s2 en2"><line class="eco-line" x1="320" y1="320" x2="530" y2="368"/><g class="eco-node"><circle class="glow" cx="530" cy="368" r="38"/><circle class="active" cx="530" cy="368" r="33"/><circle class="glass" cx="530" cy="368" r="30"/></g><text class="eco-lab" x="570" y="373" text-anchor="start">Discipline</text></g>
+          <g class="eco-spoke s3 en3"><line class="eco-line" x1="320" y1="320" x2="413" y2="514"/><g class="eco-node"><circle class="glow" cx="413" cy="514" r="38"/><circle class="active" cx="413" cy="514" r="33"/><circle class="glass" cx="413" cy="514" r="30"/></g><text class="eco-lab" x="413" y="566" text-anchor="middle">Consistency</text></g>
+          <g class="eco-spoke s4 en4"><line class="eco-line" x1="320" y1="320" x2="227" y2="514"/><g class="eco-node"><circle class="glow" cx="227" cy="514" r="38"/><circle class="active" cx="227" cy="514" r="33"/><circle class="glass" cx="227" cy="514" r="30"/></g><text class="eco-lab" x="227" y="566" text-anchor="middle">Confidence</text></g>
+          <g class="eco-spoke s5 en5"><line class="eco-line" x1="320" y1="320" x2="110" y2="368"/><g class="eco-node"><circle class="glow" cx="110" cy="368" r="38"/><circle class="active" cx="110" cy="368" r="33"/><circle class="glass" cx="110" cy="368" r="30"/></g><text class="eco-lab" x="70" y="373" text-anchor="end">Opportunity</text></g>
+          <g class="eco-spoke s6 en6"><line class="eco-line" x1="320" y1="320" x2="152" y2="186"/><g class="eco-node"><circle class="glow" cx="152" cy="186" r="38"/><circle class="active" cx="152" cy="186" r="33"/><circle class="glass" cx="152" cy="186" r="30"/></g><text class="eco-lab" x="112" y="191" text-anchor="end">Growth</text></g>
+
+          <!-- core: mini DFSQ pyramid -->
+          <g class="eco-core">
+            <circle class="eco-core-glow" cx="320" cy="320" r="122" fill="url(#ecoCoreGlow)"/>
+            <g class="eco-core-breath">
+              <polygon points="320,225 347.8,271 292.2,271" fill="#f3f7fd" stroke="rgba(160,190,230,.6)" stroke-width="1"/>
+              <polygon points="290.3,274 349.7,274 375.7,317 264.3,317" fill="#dbe5f4" stroke="rgba(160,190,230,.6)" stroke-width="1"/>
+              <polygon points="261.6,321.5 378.4,321.5 404.1,364 235.9,364" fill="#a4b6d2" stroke="rgba(150,175,210,.6)" stroke-width="1"/>
+              <polygon points="232.8,369 407.2,369 433.8,413 206.2,413" fill="#0b2070" stroke="rgba(120,180,255,.55)" stroke-width="1"/>
+              <g font-family="'STKaiti','KaiTi','Songti SC','Noto Serif SC',serif" text-anchor="middle" font-weight="700">
+                <text x="320" y="258" font-size="16" fill="#ff751f">道</text>
+                <text x="320" y="297" font-size="19" fill="#0a8fd6">法</text>
+                <text x="320" y="344" font-size="21" fill="#0a1b4e">术</text>
+                <text x="320" y="392" font-size="23" fill="#ffffff">器</text>
+              </g>
+              <g text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" letter-spacing=".4">
+                <text x="320" y="268" font-size="5.5" fill="#234063">THE WAY</text>
+                <text x="320" y="311" font-size="6.5" fill="#1d3a5e">THE FRAMEWORK</text>
+                <text x="320" y="359" font-size="6.5" fill="#10233f">THE EXECUTION</text>
+                <text x="320" y="407" font-size="7" fill="#cfe3ff">THE EDGE</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Captions -->
+      <div class="eco-caps">
+        <div class="eco-cap ecap1"><div class="tag">The Flywheel</div><p>Every positive behaviour reinforces the next — community builds accountability, accountability builds discipline, and the system grows stronger with every turn.</p></div>
+        <div class="eco-cap ecap2"><div class="tag">Momentum</div><p>Energy flows through the wheel. Every cycle strengthens the next.</p></div>
+        <div class="eco-cap ecap3"><div class="tag">Compounding</div><p>Growth compounds when the environment is right — not when you find a perfect strategy.</p></div>
+        <div class="eco-cap ecap-final final"><div class="tag">Powered by</div><div class="keys cn">道法术器</div><p>Mindset · Framework · Execution · Edge. Most traders chase results — elite traders build systems, because systems compound.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Quotes ===== -->
+<section id="results">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">From the Community</span>
+      <h2 class="title">Traders who found their edge</h2>
+    </div>
+    <div class="qg">
+      <div class="q reveal">
+        <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg></div>
+        <p>"A framework instead of guessing. Everything finally clicked."</p>
+        <div class="who"><span class="av"></span><div><b>Jason Wong</b><span>Intermediate</span></div></div>
+      </div>
+      <div class="q reveal">
+        <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg></div>
+        <p>"Came in a beginner. The mentors changed everything."</p>
+        <div class="who"><span class="av"></span><div><b>Emily Tan</b><span>Beginner</span></div></div>
+      </div>
+      <div class="q reveal">
+        <div class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.3H22l-6 4.4 2.3 7.3L12 16.4 5.7 21 8 13.7 2 9.3h7.6z"/></svg></div>
+        <p>"DFSQ connected mindset, rules and execution. Game-changer."</p>
+        <div class="who"><span class="av"></span><div><b>Peter Stanham</b><span>Advanced</span></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px" class="reveal">
+      <a href="https://t.me/+WUl-NLYXLg02NDJl" target="_blank" rel="noopener" class="btn btn-tg btn-lg">
+        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        Join our Telegram Channel
+      </a>
+    </div>
+    <p style="text-align:center;color:var(--slate);font-size:.8rem;margin-top:24px" class="reveal">Illustrative member experiences. Results vary; trading involves risk.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Questions</span>
+      <h2 class="title">Good to know</h2>
+    </div>
+    <div class="faq-list">
+      <details class="qa reveal" open>
+        <summary>Is the masterclass free?</summary>
+        <div class="a">Yes — completely free, with no obligation. It's the best way to experience the DFSQ method.</div>
+      </details>
+      <details class="qa reveal">
+        <summary>I'm a total beginner. Can I keep up?</summary>
+        <div class="a">Absolutely. EBI is built for all levels. The courses start from the foundations and the community supports you throughout.</div>
+      </details>
+      <details class="qa reveal">
+        <summary>What is 道法术器 (DFSQ)?</summary>
+        <div class="a">Four layers, foundation up: 道 The Way (mindset), 法 The Framework (process), 术 The Execution (skill), 器 The Edge (tools) — a complete, repeatable approach.</div>
+      </details>
+      <details class="qa reveal">
+        <summary>Do you guarantee profits?</summary>
+        <div class="a">No. Trading carries real risk. We give you a proven framework, education and a community to make better, disciplined decisions.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Register (final / form moved here) ===== -->
+<section class="register" id="register">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Free Live Masterclass</span>
+      <h2 class="title">Save your spot</h2>
+      <p>Seen enough? Reserve your free seat and join the community.</p>
+    </div>
+    <div class="reg-card reveal">
+      <div id="regBody">
+        <form id="regForm" novalidate>
+          <div class="field"><label for="rname">Full name</label><input id="rname" type="text" placeholder="Your name" required /></div>
+          <div class="field"><label for="rphone">Phone / WhatsApp number</label><input id="rphone" type="tel" placeholder="e.g. +60 12 345 6789" required /></div>
+          <div class="field"><label for="remail">Email address</label><input id="remail" type="email" placeholder="you@email.com" required /></div>
+          <div class="field"><label for="rexp">Experience (optional)</label><input id="rexp" type="text" placeholder="Beginner / Intermediate / Advanced" /></div>
+          <button type="submit" class="btn btn-primary btn-lg">Reserve My Free Seat</button>
+          <p class="reg-note">No cost. No pressure. We'll contact you with the details.</p>
+        </form>
+      </div>
+      <div class="reg-success" id="regSuccess">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3 style="color:#fff;margin-bottom:6px">You're on the list!</h3>
+        <p style="color:rgba(255,255,255,.78)">We'll reach out by phone or email with your masterclass details.</p>
+      </div>
+      <div class="seats" id="seatsLine">● Limited live seats — register before they fill</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="logo">
+          <svg class="mark tile" viewBox="0 0 527 524" width="44" height="44">
+            <rect x="0" y="0" width="527" height="524" rx="92" fill="#00025c"/>
+            <rect class="sq-b" x="40" y="40" width="322" height="369" rx="5"/>
+            <rect class="sq-o" x="156" y="109" width="331" height="375" rx="5"/>
+            <g class="e"><rect x="156" y="109" width="68" height="300"/><rect x="156" y="109" width="206" height="68"/><rect x="156" y="223" width="166" height="56"/><rect x="156" y="341" width="206" height="68"/></g>
+          </svg>
+          <span>ELITE BY INFINITY<small>Learn and Earn</small></span>
+        </a>
+        <p>A trading community where every level learns and earns together — guided by The Way, The Law, The Technique, and The Tool.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="#method">The Method</a>
+        <a href="#inside">Inside EBI</a>
+        <a href="#journey">Your Path</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h5>Get Started</h5>
+        <a href="#register">Reserve Free Seat</a>
+        <a href="https://wa.me/601118990239?text=Hi%2C%20I%20want%20to%20know%20more%20about%20Elite%20by%20Infinity" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a href="mailto:blackspadegroup@gmail.com">Email Us</a>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>Risk disclaimer:</strong> Trading and investing involve substantial risk of loss and are not suitable for everyone. All content, courses, community and masterclass material from Elite By Infinity (EBI) is for educational purposes only and is not financial, investment, legal or tax advice. Past performance does not indicate future results, and no representation is made that any account will or is likely to achieve profits. Member experiences shown are illustrative and individual results vary. Always do your own research and consider advice from a licensed professional before any financial decision.</p>
+    <div class="foot-bottom">
+      <span>© 2026 Elite By Infinity. All rights reserved.</span>
+      <span class="cn">道法术器 · The Way · Framework · Execution · Edge</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Always open at the top of the page (no scroll restoration to mid-page)
+  if('scrollRestoration' in history){history.scrollRestoration='manual';}
+  window.addEventListener('beforeunload',function(){window.scrollTo(0,0);});
+  window.addEventListener('load',function(){window.scrollTo(0,0);});
+  window.scrollTo(0,0);
+
+  // Hero brush animation: start only once the hero is actually in view
+  var heroEl=document.getElementById('top');
+  if(heroEl){
+    var hObs=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){heroEl.classList.add('play');hObs.unobserve(heroEl);} });
+    },{threshold:.25});
+    hObs.observe(heroEl);
+  }
+
+  // Reveal on scroll + trigger SVG animations
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);} });
+  },{threshold:.18});
+  document.querySelectorAll('.reveal,.diagram,.journey-track').forEach(function(el){obs.observe(el);});
+
+  // Discipline-compounds cinematic timeline: play once in view, with replay
+  var dcStage=document.getElementById('dcStage');
+  if(dcStage){
+    var dcObs=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){dcStage.classList.add('play');dcObs.unobserve(dcStage);} });
+    },{threshold:.4});
+    dcObs.observe(dcStage);
+    var dcReplay=document.getElementById('dcReplay');
+    if(dcReplay) dcReplay.addEventListener('click',function(){
+      dcStage.classList.remove('play');void dcStage.offsetWidth;dcStage.classList.add('play');
+    });
+  }
+
+  // DFSQ Pyramid: assemble on scroll-into-view
+  var method=document.getElementById('method');
+  if(method){
+    var pObs=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){method.classList.add('play');pObs.unobserve(method);} });
+    },{threshold:.3});
+    pObs.observe(method);
+  }
+
+  // iOS-style picker scroll for caption boxes (one caption focused at a time)
+  function ebiPicker(box){
+    if(!box) return;
+    var cards=box.querySelectorAll('.pyr-cap,.eco-cap');
+    var raf=null;
+    function upd(){
+      raf=null;
+      var br=box.getBoundingClientRect(); var bc=br.top+br.height/2;
+      cards.forEach(function(c){
+        var cr=c.getBoundingClientRect();
+        var d=((cr.top+cr.height/2)-bc)/(br.height/2);
+        var dd=Math.max(-1,Math.min(1,d));
+        var t=Math.max(0,1-Math.abs(d));
+        c.style.opacity=(0.1+0.9*t*t).toFixed(3);
+        c.style.transform='scale('+(0.82+0.18*t).toFixed(3)+') rotateX('+(dd*34).toFixed(1)+'deg)';
+      });
+    }
+    box.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(upd); },{passive:true});
+    window.addEventListener('resize',function(){ if(!raf) raf=requestAnimationFrame(upd); });
+    upd(); setTimeout(upd,400);
+  }
+  ebiPicker(document.querySelector('.pyr-caps'));
+  ebiPicker(document.querySelector('.eco-caps'));
+
+  // EBI Ecosystem flywheel: build on scroll-into-view
+  var eco=document.getElementById('ecosystem');
+  if(eco){
+    var eObs=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){eco.classList.add('play');eObs.unobserve(eco);} });
+    },{threshold:.3});
+    eObs.observe(eco);
+  }
+
+  // Apple-style magnetic hover on pyramid layers
+  var pyrZone=document.getElementById('pyrZone');
+  if(pyrZone && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var faces=pyrZone.querySelectorAll('.pyr-face');
+    var pRaf=null,pY=0,pOn=false;
+    function pyrUpd(){
+      pRaf=null; if(!pOn)return;
+      faces.forEach(function(f){
+        var r=f.getBoundingClientRect();
+        var t=Math.max(0,1-Math.abs(pY-(r.top+r.height/2))/260);
+        if(t<=0){f.style.transform='';f.style.boxShadow='';return;}
+        f.style.transform='translateY('+(-t*12)+'px) translateZ('+(t*34)+'px) scale('+(1+t*0.05)+')';
+        f.style.boxShadow='0 '+(20+t*26)+'px '+(44+t*30)+'px rgba(0,8,60,'+(0.5+t*0.15).toFixed(2)+'),inset 0 1px 0 rgba(255,255,255,.45)';
+      });
+    }
+    pyrZone.addEventListener('pointermove',function(e){pY=e.clientY;pOn=true;if(!pRaf)pRaf=requestAnimationFrame(pyrUpd);});
+    pyrZone.addEventListener('pointerleave',function(){pOn=false;faces.forEach(function(f){f.style.transform='';f.style.boxShadow='';});});
+  }
+
+  // Count-up
+  function countUp(el){
+    var target=parseInt(el.getAttribute('data-target'),10);
+    var suffix=el.getAttribute('data-suffix')||'';
+    var n=0, step=Math.max(1,Math.ceil(target/30));
+    var t=setInterval(function(){
+      n+=step; if(n>=target){n=target;clearInterval(t);}
+      el.textContent=n+suffix;
+    },30);
+  }
+  var cobs=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ if(e.target.hasAttribute('data-target')) countUp(e.target); cobs.unobserve(e.target);}
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.counters b[data-target]').forEach(function(el){cobs.observe(el);});
+
+  // Signup form -> Google Sheet
+  // Paste your Google Apps Script Web App URL between the quotes below to go live:
+  var LEAD_ENDPOINT="";
+  var f=document.getElementById('regForm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    f.querySelectorAll('[required]').forEach(function(i){
+      if(!i.value.trim()){i.style.borderColor='#ff751f';ok=false;}else{i.style.borderColor='';}
+    });
+    if(!ok)return;
+    if(LEAD_ENDPOINT){
+      var data=new URLSearchParams();
+      data.append('name',document.getElementById('rname').value);
+      data.append('phone',document.getElementById('rphone').value);
+      data.append('email',document.getElementById('remail').value);
+      data.append('exp',document.getElementById('rexp').value);
+      data.append('lang',document.documentElement.classList.contains('zh')?'中文':'EN');
+      fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',body:data}).catch(function(){});
+    }
+    document.getElementById('regBody').style.display='none';
+    document.getElementById('seatsLine').style.display='none';
+    document.getElementById('regSuccess').style.display='block';
+  });
+</script>
+
+<!-- ===== Bilingual (EN / 简体中文) ===== -->
+<script>
+(function(){
+  var DICT={
+    // Nav
+    "The Method":"理念体系","Inside EBI":"EBI 内容","Ecosystem":"生态系统","FAQ":"常见问题",
+    "Reserve Free Seat":"免费预约名额",
+    // Hero
+    "Free Live Masterclass":"免费直播大师课",
+    "The way of":"","Trade":"交易之道",
+    "Trading community built on":"交易社区，建立于",
+    "— The Way · The Framework · The Execution · The Edge":"—— 道 · 法 · 术 · 器",
+    "See the Method":"了解理念",
+    // Counters
+    "Core Pillars":"核心支柱","Levels Welcome":"适合各层次","Community":"社群",
+    "Mentorship":"导师指导","LIVE":"直播",
+    // Method / pyramid
+    "The Core Philosophy":"核心理念","The DFSQ Pyramid":"道法术器金字塔",
+    "One framework. Four pillars.":"一个框架，四大支柱。",
+    "THE WAY":"理念","THE FRAMEWORK":"体系","THE EXECUTION":"执行","THE EDGE":"优势",
+    "Mindset":"心态","Process":"流程","Skill":"技巧","Tools":"工具",
+    "The Edge":"优势","The Execution":"执行","The Framework":"体系","The Way":"理念",
+    "Tools · Technology · Environment":"工具 · 技术 · 环境",
+    "Skill · Strategy · Tactics":"技巧 · 策略 · 战术",
+    "Process · Rules · System":"流程 · 规则 · 系统",
+    "Discipline · Psychology · Patience":"纪律 · 心理 · 耐心",
+    "The edge that scales. The right tools amplify your advantage — but tools alone never create mastery.":"可规模化的优势。正确的工具能放大你的优势——但仅凭工具永远无法造就精通。",
+    "The art of execution. Skill turns knowledge into results — edge is earned, not given.":"执行的艺术。技巧把知识转化为结果——优势是赚来的，而非天生。",
+    "The structure that guides. A proven framework brings consistency to chaos.":"指引方向的结构。成熟的体系为混乱带来一致性。",
+    "The foundation of all. Your mindset shapes every outcome — everything rests here.":"一切的根基。你的心态决定每一个结果——一切皆源于此。",
+    "Where EBI comes in":"EBI 的价值所在",
+    "Mindset · Framework · Execution · Edge":"心态 · 体系 · 执行 · 优势",
+    "Most traders chase better tools. Elite traders build from the foundation up — EBI develops all four.":"多数交易者追逐更好的工具。精英交易者从根基开始构建——EBI 帮你修炼全部四层。",
+    // Journey
+    "Your Path":"你的路径","From guessing to winning":"从猜测到稳定盈利",
+    "Start":"起步","Any level, day one":"任何基础，从第一天开始",
+    "System":"体系","Learn DFSQ":"学习道法术器","Grow together":"共同成长",
+    "Win":"制胜","Trade with edge":"带着优势交易",
+    // Growth / discipline compounds
+    "Why It Works":"为何有效","Discipline":"纪律","compounds":"复利",
+    "Day 1":"第一天","Over Time":"随时间推移","Skill & Discipline":"技巧与纪律",
+    "Month 1":"第 1 个月","Fewer impulsive trades":"减少冲动交易",
+    "Month 3":"第 3 个月","Better decision-making":"决策更优",
+    "Month 6":"第 6 个月","Improved risk management":"风控提升",
+    "Year 1":"第 1 年","More consistency":"更加稳定",
+    "Year 3":"第 3 年","Greater confidence":"更有信心",
+    "Year 5":"第 5 年","Professional mindset":"专业心态",
+    "Illustrative concept only. Growth in skill & discipline through consistent execution — not a profit forecast. Trading involves risk.":"仅为示意概念。通过持续执行实现技巧与纪律的成长——并非盈利预测。交易有风险。",
+    "Better Decisions":"更好的决策","Better Risk Management":"更好的风险管理",
+    "More Consistency":"更高的稳定性","More Capital Preserved":"保住更多资金",
+    "Bigger Opportunities":"更大的机会","Wealth":"财富",
+    "Most traders focus on profits.":"多数交易者只盯着利润。",
+    "Professionals focus on process.":"专业者专注于过程。",
+    "Because process compounds.":"因为过程会复利。",
+    "Trade Better · Earn More · Build Residual Income":"交易更好 · 盈利更多 · 建立被动收入",
+    "↻ Replay":"↻ 重播",
+    // Inside
+    "Inside Elite By Infinity":"走进 Elite By Infinity","What you get":"你将获得",
+    "Structured DFSQ Courses":"系统化道法术器课程",
+    "Step-by-step, The Way → The Edge":"循序渐进，从「道」到「器」",
+    "Beginner to advanced":"从入门到进阶","Templates you keep for life":"终身可用的模板",
+    "Community & Mentorship":"社群与导师指导","Private trader community":"私人交易者社群",
+    "Real mentor feedback":"真实的导师反馈","Accountability that sticks":"持续有效的督促",
+    // Who
+    "Who It's For":"适合谁","Every trader who wants to win":"每一位想要制胜的交易者",
+    "The Beginner":"初学者","Learn the right way from day one.":"从第一天就用正确的方法学习。",
+    "The Struggler":"苦苦挣扎者","Trade lost? Get a real system.":"交易亏损？获得真正的体系。",
+    "The Serious":"认真的交易者","Sharpen your edge to mastery.":"打磨你的优势，直至精通。",
+    // Ecosystem
+    "The EBI Ecosystem":"EBI 生态系统","Growth Creates Growth":"成长孕育成长",
+    "Most traders focus on finding the perfect strategy. Elite traders focus on building the right environment.":"多数交易者忙于寻找完美策略。精英交易者专注于打造正确的环境。",
+    "Accountability":"督促","Consistency":"稳定","Confidence":"信心","Opportunity":"机会","Growth":"成长",
+    "The Flywheel":"飞轮效应",
+    "Every positive behaviour reinforces the next — community builds accountability, accountability builds discipline, and the system grows stronger with every turn.":"每一个正向行为都会强化下一个——社群带来督促，督促带来纪律，系统在每一次循环中变得更强。",
+    "Momentum":"势能",
+    "Energy flows through the wheel. Every cycle strengthens the next.":"能量在飞轮中流动。每一次循环都强化下一次。",
+    "Compounding":"复利效应",
+    "Growth compounds when the environment is right — not when you find a perfect strategy.":"当环境正确时，成长会复利——而非依赖完美策略。",
+    "Powered by":"驱动力源自",
+    "Mindset · Framework · Execution · Edge. Most traders chase results — elite traders build systems, because systems compound.":"心态 · 体系 · 执行 · 优势。多数交易者追逐结果——精英交易者构建系统，因为系统会复利。",
+    // Quotes
+    "From the Community":"来自社群的声音","Traders who found their edge":"找到优势的交易者",
+    "A framework instead of guessing. Everything finally clicked.":"用框架取代猜测，一切终于豁然开朗。",
+    "Intermediate":"中级",
+    "Came in a beginner. The mentors changed everything.":"我以新手身份加入，导师改变了一切。",
+    "Beginner":"初级",
+    "DFSQ connected mindset, rules and execution. Game-changer.":"道法术器把心态、规则与执行连接起来，彻底改变了我。",
+    "Advanced":"高级",
+    "Join our Telegram Channel":"加入我们的 Telegram 频道",
+    "Illustrative member experiences. Results vary; trading involves risk.":"示意性会员经历。结果因人而异；交易有风险。",
+    // FAQ
+    "Questions":"常见问题","Good to know":"你需要了解的",
+    "Is the masterclass free?":"大师课是免费的吗？",
+    "Yes — completely free, with no obligation. It's the best way to experience the DFSQ method.":"是的——完全免费，没有任何义务。这是体验道法术器方法的最佳方式。",
+    "I'm a total beginner. Can I keep up?":"我是完全的新手，能跟得上吗？",
+    "Absolutely. EBI is built for all levels. The courses start from the foundations and the community supports you throughout.":"当然可以。EBI 适合各种水平。课程从基础开始，社群将全程支持你。",
+    "What is 道法术器 (DFSQ)?":"什么是道法术器（DFSQ）？",
+    "Four layers, foundation up: 道 The Way (mindset), 法 The Framework (process), 术 The Execution (skill), 器 The Edge (tools) — a complete, repeatable approach.":"由根基向上的四个层次：道（心态）、法（体系）、术（执行）、器（工具）——一套完整且可复制的方法。",
+    "Do you guarantee profits?":"你们保证盈利吗？",
+    "No. Trading carries real risk. We give you a proven framework, education and a community to make better, disciplined decisions.":"不。交易存在真实风险。我们提供成熟的体系、教育与社群，帮助你做出更好、更自律的决策。",
+    // Register
+    "Save your spot":"预约你的名额",
+    "Seen enough? Reserve your free seat and join the community.":"看够了吗？免费预约名额，加入社群。",
+    "Full name":"姓名","Phone / WhatsApp number":"电话 / WhatsApp 号码","Email address":"电子邮箱",
+    "Experience (optional)":"交易经验（选填）","Reserve My Free Seat":"立即免费预约",
+    "No cost. No pressure. We'll contact you with the details.":"免费，无压力。我们会与你联系告知详情。",
+    "You're on the list!":"预约成功！",
+    "We'll reach out by phone or email with your masterclass details.":"我们会通过电话或邮件向你发送大师课详情。",
+    "● Limited live seats — register before they fill":"● 直播名额有限——满额前尽快报名",
+    // Footer
+    "A trading community where every level learns and earns together — guided by The Way, The Law, The Technique, and The Tool.":"一个各层次共同学习与盈利的交易社群——以道、法、术、器为指引。",
+    "Explore":"探索","Get Started":"立即开始","WhatsApp Us":"WhatsApp 联系我们","Email Us":"邮件联系我们",
+    "Risk disclaimer:":"风险声明：",
+    "Trading and investing involve substantial risk of loss and are not suitable for everyone. All content, courses, community and masterclass material from Elite By Infinity (EBI) is for educational purposes only and is not financial, investment, legal or tax advice. Past performance does not indicate future results, and no representation is made that any account will or is likely to achieve profits. Member experiences shown are illustrative and individual results vary. Always do your own research and consider advice from a licensed professional before any financial decision.":"交易与投资存在重大亏损风险，并不适合所有人。Elite By Infinity（EBI）提供的所有内容、课程、社群与大师课材料仅供教育用途，不构成任何金融、投资、法律或税务建议。过往表现并不代表未来结果，亦不保证任何账户将会或可能实现盈利。所展示的会员经历仅为示意，个人结果因人而异。在做出任何财务决定前，请务必自行研究并咨询持牌专业人士。",
+    "© 2026 Elite By Infinity. All rights reserved.":"© 2026 Elite By Infinity. 版权所有。",
+    "道法术器 · The Way · Framework · Execution · Edge":"道法术器 · 道 · 法 · 术 · 器"
+  };
+  var PH=[
+    {sel:'#rname',en:'Your name',zh:'你的姓名'},
+    {sel:'#rphone',en:'e.g. +60 12 345 6789',zh:'例如 +60 12 345 6789'},
+    {sel:'#rexp',en:'Beginner / Intermediate / Advanced',zh:'初级 / 中级 / 高级'}
+  ];
+  var html=document.documentElement, reg=[];
+  function build(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+    var n;
+    while(n=w.nextNode()){
+      var p=n.parentNode; if(p&&/SCRIPT|STYLE/.test(p.nodeName)) continue;
+      var raw=n.nodeValue; if(!raw) continue; var key=raw.trim(); if(!key) continue;
+      if(!(key in DICT)) continue;
+      var lead=raw.match(/^\s*/)[0], trail=raw.match(/\s*$/)[0];
+      reg.push({node:n,en:raw,zh:lead+DICT[key]+trail});
+    }
+  }
+  function setLang(l){
+    var zh=(l==='zh');
+    reg.forEach(function(r){ r.node.nodeValue = zh ? r.zh : r.en; });
+    PH.forEach(function(p){ var el=document.querySelector(p.sel); if(el) el.placeholder = zh?p.zh:p.en; });
+    html.classList.toggle('zh',zh);
+    html.setAttribute('lang', zh?'zh-CN':'en');
+    document.querySelectorAll('.lang-opt').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===l); });
+    try{ localStorage.setItem('ebiLang',l); }catch(e){}
+  }
+  function init(){
+    build();
+    document.querySelectorAll('.lang-opt').forEach(function(b){
+      b.addEventListener('click',function(){ setLang(b.getAttribute('data-lang')); });
+    });
+    var saved='en'; try{ saved=localStorage.getItem('ebiLang')||'en'; }catch(e){}
+    if(saved==='zh') setLang('zh');
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body>
+</html>
